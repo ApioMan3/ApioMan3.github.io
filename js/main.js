@@ -1,194 +1,211 @@
-const toggleMenuOpen = () => document.body.classList.toggle("open");
+const menuToggle = document.querySelector(".menu-toggle");
+const siteNav = document.querySelector(".site-nav");
 
-function smoothScroll(event) {
-  event.preventDefault();
-  const targetId = event.currentTarget.getAttribute("href").substring(1);
-  const targetElement = document.getElementById(targetId);
-  if (targetElement) {
-    targetElement.scrollIntoView({ behavior: "smooth" });
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+  siteNav.classList.toggle("is-open", !isOpen);
+});
+
+siteNav.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    siteNav.classList.remove("is-open");
   }
-}
+});
 
-function generateNavbar() {
-  const navbar = document.createElement("nav");
-  navbar.classList.add("navbar");
+const grid = document.querySelector("#projects-grid");
+const resultsLabel = document.querySelector("#results-label");
+const filterButtons = [...document.querySelectorAll(".filter-button")];
+const categoryNames = { development: "Desarrollo", "graphic-design": "Diseño gráfico" };
+let projects = [];
+let activeFilter = "featured";
 
-  const overlay = document.createElement("div");
-  overlay.classList.add("navbar-overlay");
-  overlay.setAttribute("onclick", "toggleMenuOpen()");
-  navbar.appendChild(overlay);
+function makeProjectCard(project) {
+  const article = document.createElement("article");
+  article.className = `project-card${project.featured ? " is-featured" : ""}${project.category === "graphic-design" ? " project-card--graphic-design" : ""}`;
 
-  const burgerButton = document.createElement("button");
-  burgerButton.setAttribute("type", "button");
-  burgerButton.classList.add("navbar-burger");
-  burgerButton.setAttribute("onclick", "toggleMenuOpen()");
-  const burgerIcon = document.createElement("span");
-  burgerIcon.classList.add("material-icons");
-  burgerIcon.textContent = "menu";
-  burgerButton.appendChild(burgerIcon);
-  navbar.appendChild(burgerButton);
+  const visual = document.createElement("div");
+  visual.className = "project-visual";
+  const image = document.createElement("img");
+  image.src = project.cover;
+  image.alt = project.alt || `Imagen de ${project.title}`;
+  image.loading = "lazy";
+  image.decoding = "async";
+  visual.append(image);
+  if (project.featured) {
+    const badge = document.createElement("span");
+    badge.className = "featured-badge";
+    badge.textContent = "Destacado";
+    visual.append(badge);
+  }
+  if (project.gallery?.length) {
+    const galleryButton = document.createElement("button");
+    galleryButton.className = "gallery-trigger";
+    galleryButton.type = "button";
+    galleryButton.dataset.gallery = project.slug;
+    galleryButton.setAttribute("aria-label", `Ver galería de ${project.title}`);
+    galleryButton.innerHTML = "Ver galería <span aria-hidden=\"true\">↗</span>";
+    visual.append(galleryButton);
+  }
+  article.append(visual);
 
-  const title = document.createElement("h1");
-  title.classList.add("navbar-title");
-  title.textContent = "Robinson Winiarczyk";
-  navbar.appendChild(title);
-
-  const menu = document.createElement("nav");
-  menu.classList.add("navbar-menu");
-
-  const links = [
-    { text: "Inicio", href: "#inicio"},
-    { text: "Sobre mi", href: "#acerca" },
-    { text: "Habilidades", href: "#habilidades" },
-    { text: "Proyectos", href: "#proyectos" }/*,
-    { text: "Galeria", href: "#galeria" },*/
-  ];
-
-  links.forEach((linkData) => {
-    const link = document.createElement("a");
-    link.setAttribute("href", linkData.href);
-    link.textContent = linkData.text;
-    link.classList.add("active");
-
-    link.addEventListener("click", smoothScroll);
-
-    menu.appendChild(link);
+  const body = document.createElement("div");
+  body.className = "project-body";
+  const meta = document.createElement("div");
+  meta.className = "project-meta";
+  const category = document.createElement("span");
+  category.textContent = categoryNames[project.category] || project.category;
+  meta.append(category);
+  if (project.year) {
+    const year = document.createElement("span");
+    year.textContent = project.year;
+    meta.append(year);
+  }
+  const title = document.createElement("h3");
+  title.textContent = project.title;
+  const summary = document.createElement("p");
+  summary.textContent = project.summary;
+  const tools = document.createElement("ul");
+  tools.className = "project-tools";
+  tools.setAttribute("aria-label", "Tecnologías y herramientas");
+  (project.tools || []).forEach((tool) => {
+    const item = document.createElement("li");
+    item.textContent = tool;
+    tools.append(item);
   });
+  body.append(meta, title, summary, tools);
 
-  navbar.appendChild(menu);
-
-  return navbar;
+  const actions = document.createElement("div");
+  actions.className = "project-actions";
+  if (project.demoUrl) {
+    const demo = document.createElement("a");
+    demo.className = "project-action project-action-primary";
+    demo.href = project.demoUrl;
+    demo.target = "_blank";
+    demo.rel = "noopener noreferrer";
+    demo.innerHTML = "Ver demo <span aria-hidden=\"true\">↗</span>";
+    actions.append(demo);
+  }
+  if (project.repositoryUrl) {
+    const repository = document.createElement("a");
+    repository.className = "project-action";
+    repository.href = project.repositoryUrl;
+    repository.target = "_blank";
+    repository.rel = "noopener noreferrer";
+    repository.innerHTML = "Código <span aria-hidden=\"true\">↗</span>";
+    actions.append(repository);
+  }
+  if (actions.childElementCount) body.append(actions);
+  article.append(body);
+  return article;
 }
 
-function generateFooter() {
-  const footer = document.createElement("footer");
-  footer.classList.add("footer");
-  const footerContent = document.createElement("div");
-  const footerText = document.createElement("a");
-  footerText.textContent = "RobinsonWiniarczyk@gmail.com - 2025";
-  footerText.setAttribute("href","mailto:robinsonwiniarczyk@gmail.com?Subject=Contacto%20vía%20web");
-  footerContent.appendChild(footerText);
-
-  footer.appendChild(footerContent);
-  return footer;
-}
-
-const navbarContainer = document.getElementById("navbar-container");
-const generatedNavbar = generateNavbar();
-navbarContainer.appendChild(generatedNavbar);
-const footerContainer = document.getElementById("footer-container");
-const generatedFooter = generateFooter();
-footerContainer.appendChild(generatedFooter);
-
-const images = {
-  gc: [
-    "img/gc/001.jpg",
-    "img/gc/002.jpg",
-    "img/gc/003.jpg",
-    "img/gc/004.jpg",
-    "img/gc/005.jpg",
-    "img/gc/006.jpg",
-    "img/gc/007.jpg"],
-  gu: [
-    "img/gu/001.jpg",
-    "img/gu/002.jpg",
-    "img/gu/003.jpg",
-    "img/gu/004.jpg",
-    "img/gu/005.jpg",
-    "img/gu/006.jpg",
-    "img/gu/007.jpg",
-    "img/gu/008.jpg"],
-  sgu: [
-    "img/sguts/000.jpg",
-    "img/sguts/001.jpg",
-    "img/sguts/002.jpg",
-    "img/sguts/003.jpg",
-    "img/sguts/004.jpg",
-    "img/sguts/005.jpg",
-  ],
-  sqe: [
-    "img/sqe/001.jpg",
-    "img/sqe/002.jpg",
-  ],
-  hpwg: [
-    "img/hpwg/001.jpg",
-    "img/hpwg/002.jpg",
-    "img/hpwg/003.jpg",
-    "img/hpwg/004.jpg",
-    "img/hpwg/005.jpg",
-  ],
-  ta: [
-    "img/ta/000.jpg",
-    "img/ta/001.jpg",
-    "img/ta/002.jpg",
-    "img/ta/003.jpg",
-    "img/ta/004.jpg",
-  ],
-  issd: [
-    "img/issd/000.jpg",
-    "img/issd/001.jpg",
-    "img/issd/002.jpg",
-    "img/issd/003.jpg",
-    "img/issd/004.jpg",
-  ],
-  cg: [
-    "img/cg/000.jpg",
-    "img/cg/001.jpg",
-    "img/cg/002.jpg",
-    "img/cg/003.jpg",
-    "img/cg/004.jpg",
-    "img/cg/005.jpg",
-    "img/cg/006.jpg",
-    "img/cg/007.jpg",
-  ],
-};
-
-let currentImages = [];
-let currentIndex = 0;
-function setupKeyListener() {
-  document.addEventListener("keydown", handleKeyPress);
-}
-
-function removeKeyListener() {
-  document.removeEventListener("keydown", handleKeyPress);
-}
-
-function handleKeyPress(event) {
-  if (event.key === "ArrowLeft") {
-    changeImage(-1);
-  } else if (event.key === "ArrowRight") {
-    changeImage(1);
-  } else if (event.key === "Escape") {
-    closeModal();
+function renderProjects() {
+  let visibleProjects = projects.filter((project) => {
+    if (activeFilter === "featured") return project.featured;
+    if (activeFilter === "all") return true;
+    return project.category === activeFilter;
+  });
+  visibleProjects = visibleProjects.sort((a, b) => {
+    if (activeFilter === "all") return Number(b.featured) - Number(a.featured) || (a.priority ?? 999) - (b.priority ?? 999);
+    return (a.priority ?? 999) - (b.priority ?? 999);
+  });
+  grid.replaceChildren(...visibleProjects.map(makeProjectCard));
+  resultsLabel.textContent = `${visibleProjects.length} ${visibleProjects.length === 1 ? "proyecto" : "proyectos"}`;
+  if (!visibleProjects.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = activeFilter === "graphic-design"
+      ? "Próximamente: voy a sumar aquí mis proyectos de diseño gráfico."
+      : "Todavía no hay proyectos en esta categoría.";
+    grid.append(empty);
   }
 }
 
-function openModal(cardId) {
-  const modal = document.getElementById("modal");
-  const modalImage = document.getElementById("modal-image");
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    filterButtons.forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderProjects();
+  });
+});
 
-  if (images[cardId]) {
-    currentImages = images[cardId];
-    currentIndex = 0;
-    modalImage.src = currentImages[currentIndex];
-    modal.style.display = "flex";
-    setupKeyListener();
-  }
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = document.querySelector("#lightbox-image");
+const lightboxCaption = document.querySelector("#lightbox-caption");
+let galleryItems = [];
+let galleryIndex = 0;
+let previousFocus = null;
+
+function showGalleryImage() {
+  const item = galleryItems[galleryIndex];
+  lightboxImage.src = item.src;
+  lightboxImage.alt = item.alt;
+  lightboxCaption.textContent = `${item.title} · ${galleryIndex + 1} de ${galleryItems.length}`;
 }
 
-function closeModal() {
-  const modal = document.getElementById("modal");
-  modal.style.display = "none";
-  removeKeyListener();
+function closeGallery() {
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lightbox-open");
+  lightboxImage.src = "";
+  previousFocus?.focus();
 }
 
-function changeImage(direction) {
-  currentIndex += direction;
-
-  if (currentIndex < 0) {
-    currentIndex = currentImages.length - 1;
-  } else if (currentIndex >= currentImages.length) {
-    currentIndex = 0;
-  }
-  document.getElementById("modal-image").src = currentImages[currentIndex];
+function moveGallery(direction) {
+  galleryIndex = (galleryIndex + direction + galleryItems.length) % galleryItems.length;
+  showGalleryImage();
 }
+
+grid.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-gallery]");
+  if (!trigger) return;
+  const project = projects.find((item) => item.slug === trigger.dataset.gallery);
+  if (!project?.gallery?.length) return;
+  galleryItems = project.gallery.map((src, index) => ({ src, title: project.title, alt: `${project.title}, imagen ${index + 1}` }));
+  galleryIndex = 0;
+  previousFocus = trigger;
+  showGalleryImage();
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lightbox-open");
+  lightbox.querySelector(".lightbox-close").focus();
+});
+
+lightbox.querySelector(".lightbox-close").addEventListener("click", closeGallery);
+lightbox.querySelector(".lightbox-prev").addEventListener("click", () => moveGallery(-1));
+lightbox.querySelector(".lightbox-next").addEventListener("click", () => moveGallery(1));
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeGallery();
+});
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("is-open")) return;
+  if (event.key === "Escape") closeGallery();
+  if (event.key === "ArrowLeft") moveGallery(-1);
+  if (event.key === "ArrowRight") moveGallery(1);
+});
+
+fetch("./data/projects.json")
+  .then((response) => {
+    if (!response.ok) throw new Error("No se pudo cargar el catálogo de proyectos.");
+    return response.json();
+  })
+  .then((data) => {
+    projects = data;
+    renderProjects();
+  })
+  .catch((error) => {
+    console.error(error);
+    resultsLabel.textContent = "";
+    const message = document.createElement("p");
+    message.className = "empty-state";
+    message.textContent = "No se pudo cargar el catálogo. Probá recargar la página.";
+    grid.replaceChildren(message);
+  });

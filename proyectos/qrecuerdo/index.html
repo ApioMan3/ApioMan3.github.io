@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#183a28">
+  <meta name="description" content="QRecuerdo: álbum compartido. Fotos reunidas en un mismo lugar.">
+  <title>QRecuerdo — Álbum compartido</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+  <span class="brand-mark" aria-hidden="true">
+    <img src="img/QR.png" alt="" width="28" height="28" />
+  </span>
+  <span>QRecuerdo</span>
+</a>
+    <nav class="site-nav" aria-label="Navegación principal"><a href="#galeria">El álbum</a><a class="nav-upload" href="#compartir">Subir fotos <span aria-hidden="true">＋</span></a></nav>
+  </header>
+
+  <main id="contenido">
+    <header class="hero" id="inicio">
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Álbum compartido · Evento</p>
+        <h1>Cada foto suma<br><span>su mirada.</span></h1>
+        <p class="hero-copy">Los recuerdos de ese día, reunidos entre todos en un mismo lugar.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#galeria">Ver el álbum <span aria-hidden="true">↓</span></a>
+          <label class="button button-secondary" for="photo-input">Cargar fotos <span aria-hidden="true">＋</span></label>
+        </div>
+        <p class="demo-note">Muestra interactiva: las fotos que selecciones aparecen solo en esta página. No se envían ni se guardan.</p>
+      </div>
+    </header>
+
+    <section class="gallery-section" id="galeria" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">QRecuerdo</p><h2 id="gallery-title">El álbum</h2></div>
+        <span class="photo-count" id="photo-count" aria-live="polite">6 fotos</span>
+      </div>
+      <div class="gallery" id="gallery" aria-label="Fotografías compartidas"></div>
+    </section>
+
+    <section class="upload-area" id="compartir" aria-labelledby="upload-title">
+      <p class="eyebrow">Sumá tu mirada</p>
+      <h2 id="upload-title">Compartí tus fotos</h2>
+      <p>Elegí imágenes para verlas en esta galería. La selección queda solo en tu navegador.</p>
+      <div class="dropzone" id="dropzone">
+        <div class="drop-icon" aria-hidden="true">＋</div>
+        <p>Arrastrá tus fotos hasta acá o elegilas desde tu dispositivo</p>
+        <input class="file-input" id="photo-input" type="file" accept="image/*" multiple aria-label="Elegir fotos para la muestra">
+        <label class="button button-dark" for="photo-input">Elegir fotos</label>
+      </div>
+      <p class="upload-status" id="upload-status" role="status" aria-live="polite">Hasta 8 imágenes · 20 MB por archivo</p>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">Q</span><span>QRecuerdo</span></a><p>Los recuerdos crecen cuando los compartimos.</p></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar foto">×</button>
+    <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
+    <figure><img id="lightbox-image" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+    <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Foto siguiente">›</button>
+  </div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

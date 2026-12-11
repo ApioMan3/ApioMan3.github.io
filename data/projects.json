@@ -1,0 +1,276 @@
+[
+  {
+    "slug": "qrecuerdo-album",
+    "title": "QRecuerdo — Álbum compartido",
+    "category": "development",
+    "summary": "Demo autocontenida de un álbum compartido: permite explorar recuerdos y sumar imágenes temporalmente desde el navegador.",
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "cover": "img/preview/qr.jpg",
+    "alt": "Fotografía de muestra de la demo QRecuerdo",
+    "demoUrl": "proyectos/qrecuerdo/index.html",
+    "featured": true,
+    "priority": 1
+  },
+  {
+    "slug": "cueva-gamer",
+    "title": "Cueva Gamer",
+    "category": "development",
+    "summary": "Aplicación Android concebida como una red social para compartir publicaciones sobre videojuegos.",
+    "tools": [
+      "Android",
+      "Java"
+    ],
+    "cover": "img/preview/cg.jpg",
+    "alt": "Captura de la aplicación Cueva Gamer",
+    "gallery": [
+      "img/cg/000.jpg",
+      "img/cg/001.jpg",
+      "img/cg/002.jpg",
+      "img/cg/003.jpg",
+      "img/cg/004.jpg",
+      "img/cg/005.jpg",
+      "img/cg/006.jpg",
+      "img/cg/007.jpg"
+    ],
+    "demoUrl": "https://drive.google.com/file/d/1ah6giR9Xw9shuM2jLylV7p4npreQ7nXn/view",
+    "featured": true,
+    "priority": 2
+  },
+  {
+    "slug": "pvpfetchd",
+    "title": "PvFetchd — Pokémon GO PvP Toolkit",
+    "category": "development",
+    "summary": "Suite web de herramientas para PvP de Pokémon GO: conteo de movimientos, ranking de IVs por liga, referencia de ataques, registro de sets y rating, y quizzes de práctica.",
+    "tools": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "JSON"
+    ],
+    "cover": "img/preview/pvpfetchd.png",
+    "alt": "Portada de PvFetchd con sus herramientas de Move Count, ranking de IVs y registro de combates.",
+    "demoUrl": "https://pvpfetchd.vercel.app",
+    "featured": true,
+    "priority": 3,
+    "platform": "web"
+  },
+  {
+    "slug": "tiendazul",
+    "title": "Tiendazul",
+    "category": "development",
+    "summary": "Tienda online que consume productos desde una API, aplica descuentos y registra las compras.",
+    "tools": [
+      "JavaScript",
+      "Pug",
+      "JSON"
+    ],
+    "cover": "img/preview/tiendazul.jpg",
+    "alt": "Vista previa del proyecto Tiendazul",
+    "gallery": [
+      "img/ta/000.jpg",
+      "img/ta/001.jpg",
+      "img/ta/002.jpg",
+      "img/ta/003.jpg",
+      "img/ta/004.jpg"
+    ],
+    "featured": false,
+    "priority": 4
+  },
+  {
+    "slug": "batalla-z",
+    "title": "Batalla Z",
+    "category": "development",
+    "summary": "Juego de navegador con configuraciones, mapas y distintas acciones para explorar.",
+    "tools": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "cover": "img/preview/battle.jpg",
+    "alt": "Vista previa del juego Batalla Z",
+    "demoUrl": "proyectos/db/battle.html",
+    "featured": false,
+    "priority": 5
+  },
+  {
+    "slug": "creador-guerrero-z",
+    "title": "Creador de Guerrero Z",
+    "category": "development",
+    "summary": "Generador de personajes que permite combinar recursos, personalizar y aleatorizar resultados.",
+    "tools": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "cover": "img/preview/creator.jpg",
+    "alt": "Vista previa del creador de personajes",
+    "demoUrl": "proyectos/db/creator.html",
+    "featured": false,
+    "priority": 6
+  },
+  {
+    "slug": "hp-wizards-game",
+    "title": "Harry Potter Wizards Game",
+    "category": "development",
+    "summary": "Juego de memoria que registra los récords y presenta una tabla con las mejores puntuaciones.",
+    "tools": [
+      "JavaScript",
+      "Pug",
+      "JSON"
+    ],
+    "cover": "img/preview/hpwg.jpg",
+    "alt": "Captura del juego Harry Potter Wizards Game",
+    "gallery": [
+      "img/hpwg/001.jpg",
+      "img/hpwg/002.jpg",
+      "img/hpwg/003.jpg",
+      "img/hpwg/004.jpg",
+      "img/hpwg/005.jpg"
+    ],
+    "featured": false,
+    "priority": 7
+  },
+  {
+    "slug": "sistema-gestion-universitaria",
+    "title": "Sistema de Gestión Universitaria",
+    "category": "development",
+    "summary": "Aplicación web para gestionar alumnos, profesores, cursos e inscripciones con persistencia en base de datos.",
+    "tools": [
+      "TypeScript",
+      "MySQL"
+    ],
+    "cover": "img/preview/sgu.jpg",
+    "alt": "Captura del Sistema de Gestión Universitaria",
+    "gallery": [
+      "img/sguts/000.jpg",
+      "img/sguts/001.jpg",
+      "img/sguts/002.jpg",
+      "img/sguts/003.jpg",
+      "img/sguts/004.jpg",
+      "img/sguts/005.jpg"
+    ],
+    "featured": false,
+    "priority": 8
+  },
+  {
+    "slug": "gestor-compras",
+    "title": "Gestor de Compras",
+    "category": "development",
+    "summary": "Aplicación para gestionar productos, proveedores y stock conectada a una base de datos.",
+    "tools": [
+      "Java",
+      "MySQL"
+    ],
+    "cover": "img/preview/gc.jpg",
+    "alt": "Captura del Gestor de Compras",
+    "gallery": [
+      "img/gc/001.jpg",
+      "img/gc/002.jpg",
+      "img/gc/003.jpg",
+      "img/gc/004.jpg",
+      "img/gc/005.jpg",
+      "img/gc/006.jpg",
+      "img/gc/007.jpg"
+    ],
+    "featured": false,
+    "priority": 9
+  },
+  {
+    "slug": "gestion-alumnos",
+    "title": "Gestión de Alumnos",
+    "category": "development",
+    "summary": "Sistema de gestión académica para alumnos, profesores, cursos e inscripciones.",
+    "tools": [
+      "Java",
+      "MySQL"
+    ],
+    "cover": "img/preview/ga.jpg",
+    "alt": "Captura del sistema Gestión de Alumnos",
+    "gallery": [
+      "img/gu/001.jpg",
+      "img/gu/002.jpg",
+      "img/gu/003.jpg",
+      "img/gu/004.jpg",
+      "img/gu/005.jpg",
+      "img/gu/006.jpg",
+      "img/gu/007.jpg",
+      "img/gu/008.jpg"
+    ],
+    "featured": false,
+    "priority": 10
+  },
+  {
+    "slug": "issditor",
+    "title": "ISSDitor",
+    "category": "development",
+    "summary": "Herramienta para editar archivos especializados y actualizar nombres, habilidades y equipaciones.",
+    "tools": [
+      "Java"
+    ],
+    "cover": "img/preview/issd.jpg",
+    "alt": "Captura de ISSDitor",
+    "gallery": [
+      "img/issd/000.jpg",
+      "img/issd/001.jpg",
+      "img/issd/002.jpg",
+      "img/issd/003.jpg",
+      "img/issd/004.jpg"
+    ],
+    "demoUrl": "https://www.romhacking.net/utilities/1832/",
+    "featured": false,
+    "priority": 11
+  },
+  {
+    "slug": "sparking-special-quotes-editor",
+    "title": "Sparking Special Quotes Editor",
+    "category": "development",
+    "summary": "Aplicación para realizar modificaciones en sectores específicos de archivos de juego.",
+    "tools": [
+      "Java"
+    ],
+    "cover": "img/preview/ssqe.jpg",
+    "alt": "Captura de Sparking Special Quotes Editor",
+    "gallery": [
+      "img/sqe/001.jpg",
+      "img/sqe/002.jpg"
+    ],
+    "featured": false,
+    "priority": 12
+  },
+  {
+    "slug": "calculadora",
+    "title": "Calculadora",
+    "category": "development",
+    "summary": "Calculadora de navegador con estética digital y operaciones accesibles por teclado o botones.",
+    "tools": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "cover": "img/preview/calculadora.jpg",
+    "alt": "Vista previa de la calculadora",
+    "demoUrl": "proyectos/calc/index.html",
+    "featured": false,
+    "priority": 13
+  },
+  {
+    "slug": "dragondle",
+    "title": "Dragondle",
+    "category": "development",
+    "summary": "Un juego de adivinanzas inspirado en Wordle: descubrí el personaje de Dragon Ball en pocos intentos.",
+    "tools": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "cover": "img/preview/wordle.jpg",
+    "alt": "Vista previa del juego Dragondle",
+    "demoUrl": "proyectos/db/dragondle.html",
+    "featured": false,
+    "priority": 14
+  }
+]

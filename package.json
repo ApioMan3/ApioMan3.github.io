@@ -1,0 +1,10 @@
+{
+  "name": "robinson-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio estático de Robinson Winiarczyk",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "start": "node scripts/serve.js"
+  }
+}
